@@ -1,0 +1,49 @@
+{
+  "source": "CP GTFS (horários programados)",
+  "sourceUrl": "https://publico.cp.pt/gtfs/gtfs.zip",
+  "generatedAt": "2026-12-05T13:21:03+00:00",
+  "realtime": false,
+  "gps": false,
+  "days": [
+    {
+      "date": "2026-12-04",
+      "file": "2026-12-04.json",
+      "trains": 1346
+    },
+    {
+      "date": "2026-12-05",
+      "file": "2026-12-05.json",
+      "trains": 873
+    },
+    {
+      "date": "2026-12-06",
+      "file": "2026-12-06.json",
+      "trains": 857
+    },
+    {
+      "date": "2026-12-07",
+      "file": "2026-12-07.json",
+      "trains": 1354
+    },
+    {
+      "date": "2026-12-08",
+      "file": "2026-12-08.json",
+      "trains": 865
+    },
+    {
+      "date": "2026-12-09",
+      "file": "2026-12-09.json",
+      "trains": 1353
+    },
+    {
+      "date": "2026-12-10",
+      "file": "2026-12-10.json",
+      "trains": 1355
+    },
+    {
+      "date": "2026-12-11",
+      "file": "2026-12-11.json",
+      "trains": 1357
+    }
+  ]
+}
