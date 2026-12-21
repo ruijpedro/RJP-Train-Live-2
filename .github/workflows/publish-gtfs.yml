@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/publish-gtfs.yml
+      - scripts/import_gtfs.py
   schedule:
     # The CP GTFS can change; keep a rolling 7-day horizon plus yesterday.
     - cron: '17 04,16 * * *'
