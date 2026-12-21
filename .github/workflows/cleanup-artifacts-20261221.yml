@@ -1,0 +1,60 @@
+name: One-time Train artifact cleanup
+on:
+  push:
+    branches:
+      - maintenance/cleanup-artifacts-20261221
+    paths:
+      - '.github/workflows/cleanup-artifacts-20261221.yml'
+permissions:
+  actions: write
+jobs:
+  cleanup:
+    if: github.repository == 'ruijpedro/RJP-Train-Live-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Delete only reviewed old build artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, time
+          repo = 'ruijpedro/RJP-Train-Live-2'
+          assert os.environ['GITHUB_REPOSITORY'] == repo
+          targets = json.loads('''{"14045433837":"RJP-Train-Live-2-Web-BETA","14045214193":"RJP-Train-Live-2-Android-BETA","14048098444":"RJP-Train-Live-2-Web-BETA","14048123124":"RJP-Train-Live-2-Web-BETA","14048361838":"RJP-Train-Live-2-Android-BETA","14049445386":"RJP-Train-Live-2-Android-BETA","14048773381":"RJP-Train-Live-2-Web-BETA","14049363605":"RJP-Train-Live-2-Web-BETA","14048474760":"RJP-Train-Live-2-Android-BETA","14049891820":"RJP-Train-Live-2-Android-BETA","14053815268":"RJP-Train-Live-2-Web-BETA","14053740247":"RJP-Train-Live-2-Fontes-Unificadas","14053570526":"RJP-Train-Live-2-Android-BETA","14052485903":"RJP-Train-Live-2-Web-BETA","14053370851":"RJP-Train-Live-2-Fontes-Unificadas","14052736484":"RJP-Train-Live-2-Android-BETA","14052132731":"RJP-Train-Live-2-Web-BETA","14052037930":"RJP-Train-Live-2-Fontes-Unificadas","14053261825":"RJP-Train-Live-2-Web-BETA","14052496991":"RJP-Train-Live-2-Fontes-Unificadas","14052497000":"RJP-Train-Live-2-Android-BETA","14053267039":"RJP-Train-Live-2-Android-BETA","14052248584":"RJP-Train-Live-2-Web-BETA","14051549013":"RJP-Train-Live-2-Fontes-Unificadas","14053711783":"RJP-Train-Live-2-Android-BETA","14054118103":"RJP-Train-Live-2-Web-BETA","14054622337":"RJP-Train-Live-2-Fontes-Unificadas","14055071494":"RJP-Train-Live-2-Android-BETA","14055562370":"RJP-Train-Live-2-Web-BETA","14055817089":"RJP-Train-Live-2-Fontes-Unificadas","14056575721":"RJP-Train-Live-2-Web-BETA","14056316100":"RJP-Train-Live-2-Fontes-Unificadas","14056072005":"RJP-Train-Live-2-Android-BETA","14056526221":"RJP-Train-Live-2-Android-BETA","14055983525":"RJP-Train-Live-2-Web-BETA","14055554194":"RJP-Train-Live-2-Fontes-Unificadas","14056912382":"RJP-Train-Live-2-Android-BETA","14059802480":"RJP-Train-Live-2-Web-BETA","14059448521":"RJP-Train-Live-2-Fontes-Unificadas","14059638242":"RJP-Train-Live-2-Android-BETA","14062685850":"RJP-Train-Live-2-Web-BETA","14061869220":"RJP-Train-Live-2-Fontes-Unificadas","14063415913":"RJP-Train-Live-2-Android-BETA","14063199821":"RJP-Train-Live-2-Web-BETA","14064945146":"RJP-Train-Live-2-Fontes-Unificadas","14062939458":"RJP-Train-Live-2-Android-BETA","14108148764":"RJP-Train-Live-2-Web-BETA","14108733205":"RJP-Train-Live-2-Fontes-Unificadas","14109615189":"RJP-Train-Live-2-Android-BETA","14109037222":"RJP-Train-Live-2-Web-BETA","14109355982":"RJP-Train-Live-2-Fontes-Unificadas","14109296301":"RJP-Train-Live-2-Android-BETA","14108538775":"RJP-Train-Live-2-Web-BETA","14108723584":"RJP-Train-Live-2-Fontes-Unificadas","14109416189":"RJP-Train-Live-2-Web-BETA","14108983372":"RJP-Train-Live-2-Fontes-Unificadas","14109186907":"RJP-Train-Live-2-Android-BETA","14109191977":"RJP-Train-Live-2-Android-BETA","14113022753":"RJP-Train-Live-2-Web-BETA","14112419325":"RJP-Train-Live-2-Fontes-Unificadas","14112688992":"RJP-Train-Live-2-Android-BETA","14113017230":"RJP-Train-Live-2-Web-BETA","14112932340":"RJP-Train-Live-2-Fontes-Unificadas","14113171879":"RJP-Train-Live-2-Android-BETA","14118275156":"RJP-Train-Live-2-Web-BETA","14118315112":"RJP-Train-Live-2-Fontes-Unificadas","14117581808":"RJP-Train-Live-2-Android-BETA","14117666802":"RJP-Train-Live-2-Web-BETA","14117352836":"RJP-Train-Live-2-Fontes-Unificadas","14117673013":"RJP-Train-Live-2-Web-BETA","14118101365":"RJP-Train-Live-2-Fontes-Unificadas","14117508928":"RJP-Train-Live-2-Android-BETA","14118010958":"RJP-Train-Live-2-Web-BETA","14117721833":"RJP-Train-Live-2-Fontes-Unificadas","14118425453":"RJP-Train-Live-2-Android-BETA","14116729931":"RJP-Train-Live-2-Android-BETA","14139617296":"RJP-Train-Live-2-Web-BETA","14139199432":"RJP-Train-Live-2-Fontes-Unificadas","14139403060":"RJP-Train-Live-2-Android-BETA","14139827331":"RJP-Train-Live-2-Web-BETA","14139931986":"RJP-Train-Live-2-Fontes-Unificadas","14139541847":"RJP-Train-Live-2-Web-BETA","14139691670":"RJP-Train-Live-2-Fontes-Unificadas","14140150811":"RJP-Train-Live-2-Android-BETA","14140136512":"RJP-Train-Live-2-Web-BETA","14139732671":"RJP-Train-Live-2-Fontes-Unificadas","14139338667":"RJP-Train-Live-2-Android-BETA","14139249829":"RJP-Train-Live-2-Web-BETA","14139598182":"RJP-Train-Live-2-Fontes-Unificadas","14139907640":"RJP-Train-Live-2-Android-BETA","14140316093":"RJP-Train-Live-2-Web-BETA","14139344234":"RJP-Train-Live-2-Fontes-Unificadas","14139653488":"RJP-Train-Live-2-Android-BETA","14139638602":"RJP-Train-Live-2-Web-BETA","14139424109":"RJP-Train-Live-2-Fontes-Unificadas","14140440230":"RJP-Train-Live-2-Android-BETA","14139564026":"RJP-Train-Live-2-Web-BETA","14139449226":"RJP-Train-Live-2-Fontes-Unificadas","14139783650":"RJP-Train-Live-2-Android-BETA","14139444423":"RJP-Train-Live-2-Android-BETA","14187935833":"RJP-Train-Live-2-Web-BETA","14188130215":"RJP-Train-Live-2-Fontes-Unificadas","14187960985":"RJP-Train-Live-2-Android-BETA","14188455020":"RJP-Train-Live-2-Web-BETA","14187489363":"RJP-Train-Live-2-Fontes-Unificadas","14188115593":"RJP-Train-Live-2-Web-BETA","14188220304":"RJP-Train-Live-2-Fontes-Unificadas","14188151325":"RJP-Train-Live-2-Android-BETA","14188535216":"RJP-Train-Live-2-Android-BETA","14208218570":"RJP-Train-Live-2-Web-BETA","14208677192":"RJP-Train-Live-2-Fontes-Unificadas","14208064328":"RJP-Train-Live-2-Web-BETA","14208582826":"RJP-Train-Live-2-Fontes-Unificadas","14208807221":"RJP-Train-Live-2-Web-BETA","14209016430":"RJP-Train-Live-2-Fontes-Unificadas","14208578338":"RJP-Train-Live-2-Web-BETA","14209145790":"RJP-Train-Live-2-Fontes-Unificadas","14207784673":"RJP-Train-Live-2-Android-BETA","14207964204":"RJP-Train-Live-2-Web-BETA","14208043949":"RJP-Train-Live-2-Fontes-Unificadas","14209091552":"RJP-Train-Live-2-Android-BETA","14208927932":"RJP-Train-Live-2-Android-BETA","14208169062":"RJP-Train-Live-2-Web-BETA","14209031706":"RJP-Train-Live-2-Fontes-Unificadas","14208718555":"RJP-Train-Live-2-Android-BETA","14209263029":"RJP-Train-Live-2-Web-BETA","14209173210":"RJP-Train-Live-2-Fontes-Unificadas","14209551825":"RJP-Train-Live-2-Android-BETA","14217961269":"RJP-Train-Live-2-Web-BETA","14218690064":"RJP-Train-Live-2-Fontes-Unificadas","14218086680":"RJP-Train-Live-2-Android-BETA","14218516661":"RJP-Train-Live-2-Web-BETA","14217429517":"RJP-Train-Live-2-Fontes-Unificadas","14219920056":"RJP-Train-Live-2-Web-BETA","14219930065":"RJP-Train-Live-2-Fontes-Unificadas","14218771363":"RJP-Train-Live-2-Android-BETA","14218881244":"RJP-Train-Live-2-Android-BETA","14311923551":"RJP-Train-Live-2-Web-BETA","14311858608":"RJP-Train-Live-2-Fontes-Unificadas","14312806927":"RJP-Train-Live-2-Android-BETA"}''')
+          preserve = set(["14313681145","14312930816","14313058353","14311933925","14312264903","14312312391"])
+          assert not (set(targets) & preserve)
+          listing = subprocess.check_output(['gh', 'api', '--paginate', '--slurp', f'repos/{repo}/actions/artifacts?per_page=100'], text=True)
+          existing = {str(a['id']): a for page in json.loads(listing) for a in page['artifacts']}
+          failures = []
+          deleted = 0
+          deleted_bytes = 0
+          for aid, expected_name in targets.items():
+              a = existing.get(aid)
+              if not a:
+                  print(f'Already absent: {aid}', flush=True)
+                  continue
+              if a['name'] != expected_name or a.get('expired') or aid in preserve:
+                  failures.append(aid)
+                  continue
+              for attempt in range(3):
+                  result = subprocess.run(['gh','api','--method','DELETE',f'repos/{repo}/actions/artifacts/{aid}'],capture_output=True,text=True)
+                  if not result.returncode:
+                      deleted += 1
+                      deleted_bytes += a['size_in_bytes']
+                      print(f'Deleted {aid}: {a["name"]}', flush=True)
+                      break
+                  if attempt < 2 and ('rate limit' in result.stderr.lower() or '429' in result.stderr):
+                      print('Rate limit: pausing 65s', flush=True)
+                      time.sleep(65)
+                      continue
+                  failures.append(aid)
+                  print(f'Failed to delete {aid}: {result.stderr}', flush=True)
+                  break
+              time.sleep(0.35)
+          print(f'Deleted {deleted} artifacts, {deleted_bytes} bytes. Preserved IDs: {sorted(preserve)}', flush=True)
+          if failures:
+              raise SystemExit(f'Cleanup incomplete for: {failures}')
+          PY
