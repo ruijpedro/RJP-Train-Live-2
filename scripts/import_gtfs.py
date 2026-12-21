@@ -135,6 +135,9 @@ def import_feed(source, dest, days, today, include_yesterday=False):
                     "name": stop.get("stop_name") or sid,
                     "arrival": row.get("arrival_time") or "",
                     "departure": row.get("departure_time") or "",
+                    # Retain GTFS boarding/alighting restrictions for journey planning.
+                    "pickup_type": row.get("pickup_type") or "0",
+                    "drop_off_type": row.get("drop_off_type") or "0",
                     "location": coordinates(stop),
                 })
                 relevant_stop_ids.add(sid)
